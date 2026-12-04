@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEVIS — твоя соцсеть</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ff;--card:#fff;--soft:#ece8ff;--line:#e2dcff;--tx:#1a1530;--mut:#7a7399;--ac:#7c5cff;--pink:#ff5ca8;--lime:#c6ff3d;--red:#ff4d7a;--r:24px}
+:root[data-theme=dark]{--bg:#120f20;--card:#1c1830;--soft:#262142;--line:#2e2850;--tx:#f4f1ff;--mut:#9a93bf}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:500 15px/1.45 Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--tx);background:var(--soft);border:2px solid transparent;border-radius:16px;padding:12px 14px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,620px) 290px;gap:22px;max-width:1170px;margin:0 auto;padding:0 16px}
+aside.nav{position:sticky;top:0;height:100vh;padding:22px 0;display:flex;flex-direction:column;gap:6px}
+.logo{font:700 28px Unbounded,Manrope,sans-serif;letter-spacing:-1px;padding:0 14px 16px;color:var(--ac)}
+.logo i{font-style:normal;background:var(--lime);color:#1a1530;border-radius:10px;padding:0 7px;margin-right:3px}
+.ni{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:18px;font-weight:800;font-size:16px;color:var(--mut);width:100%;text-align:left;transition:.15s}
+.ni:hover{background:var(--card)}.ni.on{background:var(--card);color:var(--tx);box-shadow:0 4px 0 var(--line)}
+.ni .e{font-size:22px;width:26px;text-align:center}
+.btn{background:var(--ac);color:#fff;font-weight:800;border-radius:999px;padding:12px 22px;box-shadow:0 4px 0 #5a3fd6;transition:.1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5a3fd6}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.lime{background:var(--lime);color:#1a1530;box-shadow:0 4px 0 #9bcc22}.btn.lime:active{box-shadow:0 1px 0 #9bcc22}
+.btn.soft{background:var(--soft);color:var(--tx);box-shadow:none}
+.btn.sm{padding:7px 15px;font-size:13px;box-shadow:none}
+main{padding:22px 0 100px;min-width:0}
+h1.t{font:700 22px Unbounded,Manrope;margin-bottom:14px}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;background-size:cover;background-position:center;cursor:pointer}
+.av.lg{width:96px;height:96px;font-size:38px}.av.sm{width:32px;height:32px;font-size:13px}
+.ring{padding:3px;border-radius:50%;background:conic-gradient(var(--pink),var(--lime),var(--ac),var(--pink));flex:none}
+.ring .av{border:3px solid var(--bg)}
+.row{display:flex;gap:12px}.col{flex:1;min-width:0}.mut{color:var(--mut)}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.story{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;min-width:62px;cursor:pointer}
+.story .av{width:54px;height:54px}
+.bar{display:flex;align-items:center;gap:12px;cursor:pointer}
+.bar .fake{flex:1;background:var(--soft);border-radius:999px;padding:13px 18px;color:var(--mut);font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{padding:9px 18px;border-radius:999px;font-weight:800;background:var(--card);color:var(--mut)}
+.tab.on{background:var(--tx);color:var(--bg)}
+.nm{font-weight:800}.tag{color:var(--ac);font-weight:800;cursor:pointer}
+.txt{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.ph{width:100%;max-height:420px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}
+.gr{height:190px;border-radius:18px;margin-bottom:10px}
+.acts{display:flex;gap:4px;margin-left:-8px}
+.act{display:flex;align-items:center;gap:6px;color:var(--mut);padding:7px 12px;border-radius:999px;font-weight:800}
+.act:hover{background:var(--soft)}.act .e{font-size:18px;filter:grayscale(1);opacity:.7}
+.act.on{color:var(--red)}.act.on .e{filter:none;opacity:1;animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.5)}}
+.cms{margin-top:8px;padding-top:12px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:12px}
+.cm{display:flex;gap:10px;font-size:14px}.cm div div{background:var(--soft);padding:8px 12px;border-radius:4px 16px 16px 16px;margin-top:2px}
+.cf{display:flex;gap:8px}
+.cover{height:120px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(120deg,var(--ac),var(--pink) 70%,var(--lime))}
+.prof{padding:0;overflow:hidden}.prof .in{padding:0 18px 18px;margin-top:-48px}
+.avw{position:relative;width:96px}.avw .av{border:5px solid var(--card)}
+.cam{position:absolute;right:-2px;bottom:2px;background:var(--lime);color:#1a1530;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid var(--card)}
+.stats{display:flex;gap:22px;margin:12px 0}.stats b{font-size:18px;display:block}
+.side h3{font:700 15px Unbounded,Manrope;margin-bottom:10px}
+.tr{padding:8px 0;cursor:pointer;font-weight:800}.tr span{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.fo{display:flex;align-items:center;gap:10px;padding:7px 0}
+.empty{text-align:center;color:var(--mut);padding:36px 10px;font-weight:700}
+.empty big{display:block;font-size:46px}
+.md{position:fixed;inset:0;background:rgba(10,6,25,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;backdrop-filter:blur(4px)}
+.md.show{display:flex}
+.box{background:var(--card);border-radius:28px;padding:20px;width:100%;max-width:480px;max-height:92vh;overflow:auto;animation:up .45s cubic-bezier(.2,1.3,.3,1)}
+@keyframes up{from{transform:translateY(60px) scale(.85);opacity:0}}
+.box h2{font:700 20px Unbounded,Manrope;margin-bottom:14px}
+.box label{display:block;font-weight:800;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.box textarea{min-height:110px;resize:none;font-size:17px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.tools .btn{font-size:14px}.em{font-size:22px;padding:2px 5px;border-radius:10px}.em:hover{background:var(--soft)}
+.prev{position:relative;margin-top:8px}.prev img{width:100%;max-height:240px;object-fit:cover;border-radius:16px}
+.prev button{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;width:30px;height:30px;border-radius:50%}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.center{text-align:center}.center .avw{margin:0 auto 6px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.mnav,.fab{display:none}
+@media(max-width:1000px){.app{grid-template-columns:76px minmax(0,1fr)}.side{display:none}.ni span,.logo b{display:none}.ni{justify-content:center;padding:13px 0}.logo{padding:0 0 14px;text-align:center}aside .btn{padding:12px 0;font-size:0}aside .btn:before{content:"✏️";font-size:20px}}
+@media(max-width:680px){
+.app{display:block;padding:0 12px}aside.nav{display:none}
+main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--card);justify-content:space-around;padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:10;box-shadow:0 -4px 0 var(--line)}
+.mnav button{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--mut);padding:4px 14px;border-radius:14px}
+.mnav button .e{font-size:22px}.mnav button.on{color:var(--ac)}
+.mnav .plus{background:var(--lime);color:#1a1530;width:54px;height:54px;border-radius:50%;margin-top:-26px;font-size:28px;font-weight:800;justify-content:center;box-shadow:0 4px 0 #9bcc22;padding:0}
+.toast{bottom:110px}
+}
+
+.ring{position:relative;background:none}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--pink),var(--lime),var(--ac),var(--pink));animation:spin 3s linear infinite}
+.ring .av{position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.enter>*{animation:enter .55s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.card{transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}
+article.card:hover{transform:translateY(-3px) rotate(-.2deg);box-shadow:0 8px 0 var(--line)}
+.fresh{animation:fresh .8s cubic-bezier(.2,1.3,.3,1)}
+@keyframes fresh{0%{opacity:0;transform:translateY(-30px) scale(.8)}60%{box-shadow:0 0 0 6px var(--lime)}100%{box-shadow:0 4px 0 var(--line)}}
+.pulse{animation:pulse .9s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 0 0 6px var(--lime)}}
+.logo{display:inline-block;transition:transform .3s}.logo:hover{transform:rotate(-6deg) scale(1.1)}
+.ni:hover .e{animation:wob .5s}.ni:hover{transform:translateX(4px)}
+@keyframes wob{25%{transform:rotate(-14deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}
+.btn:hover{transform:translateY(-2px) scale(1.04)}
+.tab{transition:.25s cubic-bezier(.2,1.4,.4,1)}.tab:hover{transform:scale(1.07)}.tab.on{animation:pop .35s}
+.story{transition:transform .25s cubic-bezier(.2,1.5,.4,1)}.story:hover{transform:translateY(-5px) scale(1.08)}
+.cam{transition:.3s}.cam:hover{transform:rotate(25deg) scale(1.2)}
+.av{transition:transform .25s cubic-bezier(.2,1.5,.4,1)}.av:hover{transform:scale(1.08)}
+.avw .av.lg{animation:pop .6s}
+.empty big{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+.cms{animation:enter .35s both}
+.toast{transform:translate(-50%,30px) scale(.8);transition:.35s cubic-bezier(.2,1.5,.4,1)}.toast.show{transform:translate(-50%,0) scale(1)}
+.mnav button{transition:.2s}.mnav button:active{transform:scale(.85)}
+.bu{position:fixed;pointer-events:none;z-index:99;font-size:22px;animation:bu .9s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.4);opacity:0}}
+.cf2{position:fixed;top:-12px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--rot));opacity:.8}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="logo"><i>L</i><b>EVIS</b></div>
+    <button class="ni on" data-v="feed"><span class="e">🏠</span><span>Лента</span></button>
+    <button class="ni" data-v="explore"><span class="e">🔍</span><span>Поиск</span></button>
+    <button class="ni" data-v="me"><span class="e">😎</span><span>Мой профиль</span></button>
+    <button class="ni" data-act="theme"><span class="e">🌙</span><span>Тема</span></button>
+    <button class="btn lime" data-act="tomy" style="margin-top:12px">Мой профиль ✍️</button>
+  </aside>
+  <main id="main"></main>
+  <div class="side" style="padding:22px 0">
+    <div class="card side"><h3>🔥 В тренде</h3><div id="trends"></div></div>
+    <div class="card side"><h3>👋 Кого читать</h3><div id="who"></div></div>
+  </div>
+</div>
+<nav class="mnav">
+  <button data-v="feed" class="on"><span class="e">🏠</span>Лента</button>
+  <button data-v="explore"><span class="e">🔍</span>Поиск</button>
+  <button class="plus" data-act="tomy" aria-label="Написать пост в профиле">+</button>
+  <button data-v="me"><span class="e">😎</span>Я</button>
+  <button data-act="theme"><span class="e">🌙</span>Тема</button>
+</nav>
+<div class="md" id="md"><div class="box" id="box"></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const COLORS=['#7c5cff','#ff5ca8','#19c37d','#ff9f1c','#2ec4ff','#ff5a4d'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'сейчас';if(m<60)return m+' мин';const h=Math.floor(m/60);return h<24?h+' ч':Math.floor(h/24)+' д'};
+const fmt=t=>esc(t).replace(/#([\wа-яё]+)/gi,'<span class="tag" data-tag="#$1">#$1</span>');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function burst(x,y,em,n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='bu';e.textContent=em;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',(Math.random()*140-70)+'px');e.style.setProperty('--dy',-(50+Math.random()*90)+'px');e.style.setProperty('--rot',(Math.random()*120-60)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+function confetti(){const c=[...COLORS,'#c6ff3d'];for(let i=0;i<70;i++){const e=document.createElement('span');e.className='cf2';e.style.left=Math.random()*100+'vw';e.style.background=c[i%c.length];e.style.borderRadius=i%3?'2px':'50%';e.style.animationDelay=Math.random()*.5+'s';e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.setProperty('--rot',(Math.random()*900)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),2700)}}
+const modal=h=>{$('#box').innerHTML=h;$('#md').classList.add('show')};
+const close=()=>$('#md').classList.remove('show');
+const EM=['😂','🔥','😍','🥹','😎','💀','✨','🎮'];
+const URL_='https://socgslhswqzdsszrirlt.supabase.co',KEY='sb_publishable_y67Jewq4fWKUOKeUV2LULA_avWF6daR';
+const sb=supabase.createClient(URL_,KEY);
+const AU='id,nick,name,avatar_url,color';
+const PSEL=`id,body,image_url,created_at,user_id,author:profiles!posts_user_id_fkey(${AU}),likes(user_id),comments(id,body,created_at,user_id,author:profiles!comments_user_id_fkey(${AU}))`;
+let me=null,posts=[],users=[],fol=new Set(),view='feed',tab='all',q='',open=null,uid=null,draft={t:'',file:null,prev:''},fileFor=null,hl=false,newId=0,theme='light',sub=0;
+try{theme=localStorage.getItem('itdTheme')||'light'}catch(e){}
+const run=x=>x.then(r=>{if(r.error)toast(r.error.message);return r});
+const okc=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#7c5cff';
+const av=(u,c='',x='')=>{u=u||{name:'?'};const im=u.avatar_url&&u.avatar_url.startsWith(URL_)?`background-image:url("${encodeURI(u.avatar_url)}")`:'';return`<div class="av ${c}" ${x} style="background-color:${okc(u.color)};${im}">${im?'':esc(((u.name||u.nick||'?')[0]).toUpperCase())}</div>`};
+const du=u=>`data-u="${esc(u.id)}"`;
+
+function toBlob(f,max,sq){return new Promise(res=>{const im=new Image();im.onload=()=>{let sx=0,sy=0,sw=im.width,sh=im.height;if(sq){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}const k=Math.min(1,max/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.82)};im.src=window.URL.createObjectURL(f)})}
+async function upload(b,n){const path=`${me.id}/${n}-${Date.now()}.jpg`;const r=await sb.storage.from('media').upload(path,b,{contentType:'image/jpeg'});if(r.error)throw r.error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
+const pickFile=w=>{fileFor=w;$('#file').click()};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(fileFor==='post'){draft.file=await toBlob(f,1000,false);draft.prev=window.URL.createObjectURL(draft.file);compose(true)}
+ else try{toast('Загружаю…');const url=await upload(await toBlob(f,256,true),'avatar');await run(sb.from('profiles').update({avatar_url:url}).eq('id',me.id));me.avatar_url=url;await load();render();if($('#pavatar')){$('#pavatar').style.backgroundImage=`url("${encodeURI(url)}")`;$('#pavatar').textContent=''}toast('Аватарка обновлена 🔥')}catch(x){toast('Ошибка загрузки: '+x.message)}};
+
+async function load(){
+ const [p,f,u]=await Promise.all([sb.from('posts').select(PSEL).order('created_at',{ascending:false}).limit(60),sb.from('follows').select('following').eq('follower',me.id),sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(40)]);
+ if(p.error){toast('Не загрузилось: '+p.error.message);return}
+ posts=p.data;fol=new Set((f.data||[]).map(x=>x.following));users=u.data||[]}
+async function boot(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){authForm();return}
+ const get=()=>sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+ let r=await get();if(!r.data){await new Promise(z=>setTimeout(z,900));r=await get()}
+ if(!r.data){await sb.auth.signOut();authForm('Профиль не создался. Проверь, что ты выполнил SQL из файла supabase-setup.sql');return}
+ me=r.data;close();await load();render(1);subscribe()}
+function subscribe(){if(sub)return;sub=1;let t;sb.channel('itd').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(t);t=setTimeout(async()=>{const a=document.activeElement;if($('#md').classList.contains('show')||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;await load();render()},700)}).subscribe()}
+
+function authForm(msg,mode='in'){
+ const up=mode==='up';
+ modal(`<h2>${up?'Создать аккаунт 🚀':'Вход в LEVIS 👋'}</h2>
+ ${up?'<label>Имя</label><input id="an" maxlength="20" placeholder="Как тебя зовут?"><label>Ник (латиница, цифры, _)</label><input id="ak" maxlength="16" placeholder="cool_kid" autocapitalize="none">':''}
+ <label>Почта</label><input id="ae" type="email" autocomplete="email"><label>Пароль (от 6 символов)</label><input id="ap" type="password" autocomplete="${up?'new':'current'}-password">
+ <div id="am" style="font-weight:800;margin-top:10px;color:var(--red)">${esc(msg||'')}</div>
+ <div class="foot"><button class="btn soft sm" id="sw">${up?'Уже есть аккаунт':'Регистрация'}</button><button class="btn" id="go">${up?'Создать':'Войти'}</button></div>`);
+ const err=t=>{$('#am').textContent=t;$('#go').disabled=false};
+ $('#sw').onclick=()=>authForm('',up?'in':'up');
+ $('#go').onclick=async()=>{
+  const em=$('#ae').value.trim(),pw=$('#ap').value;$('#go').disabled=true;let r;
+  if(!em||pw.length<6)return err('Введи почту и пароль от 6 символов');
+  if(up){const nick=$('#ak').value.trim().toLowerCase(),name=$('#an').value.trim();
+   if(!name)return err('Напиши имя');if(!/^[a-z0-9_]{3,16}$/.test(nick))return err('Ник: 3–16 символов, латиница, цифры, _');
+   const t=await sb.from('profiles').select('id').eq('nick',nick).maybeSingle();if(t.data)return err('Этот ник уже занят');
+   r=await sb.auth.signUp({email:em,password:pw,options:{data:{nick,name}}});
+   if(!r.error&&!r.data.session)return err('Письмо отправлено — подтверди почту и войди. (Или выключи Confirm email в Supabase)')}
+  else r=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(r.error)return err(r.error.message);boot()}}
+
+function postHTML(p){
+ const u=p.author,liked=p.likes.some(l=>l.user_id===me.id),mine=p.user_id===me.id,cs=[...p.comments].sort((a,b)=>a.created_at<b.created_at?-1:1);
+ const cm=open===p.id?`<div class="cms">${cs.map(c=>`<div class="cm">${av(c.author,'sm',du(c.author||{id:''}))}<div><b>${esc(c.author?.name||'?')}</b><div>${esc(c.body)}</div></div></div>`).join('')}<div class="cf"><input placeholder="Напиши комментарий…" maxlength="200" data-ci="${p.id}"><button class="btn sm" data-send="${p.id}">Отправить</button></div></div>`:'';
+ return`<article class="card ${p.id===newId?'fresh':''}"><div class="row">${av(u,'',du(u))}<div class="col">
+ <div class="row" style="justify-content:space-between;gap:6px"><div><span class="nm">${esc(u.name)}</span> <span class="mut">@${esc(u.nick)} · ${ago(new Date(p.created_at))}</span></div>${mine?`<button class="act" data-del="${p.id}" title="Удалить" style="padding:2px 8px">🗑</button>`:''}</div>
+ ${p.body?`<div class="txt">${fmt(p.body)}</div>`:''}${p.image_url&&p.image_url.startsWith(URL_)?`<img class="ph" src="${encodeURI(p.image_url)}" alt="" loading="lazy">`:''}
+ <div class="acts"><button class="act ${liked?'on':''}" data-like="${p.id}"><span class="e">❤️</span>${p.likes.length}</button><button class="act" data-cm="${p.id}"><span class="e">💬</span>${p.comments.length}</button><button class="act" data-share="${p.id}"><span class="e">🔗</span>Поделиться</button></div>${cm}</div></div></article>`}
+const list=ps=>ps.length?ps.map(postHTML).join(''):'<div class="empty"><big>🫥</big>Тут пока пусто. Выложи пост в своём профиле или подпишись на кого-нибудь!</div>';
+function trends(){const c={};posts.forEach(p=>(p.body.match(/#[\wа-яё]+/gi)||[]).forEach(t=>{t=t.toLowerCase();c[t]=(c[t]||0)+1}));const a=Object.entries(c).sort((x,y)=>y[1]-x[1]).slice(0,6);return a.length?a.map(([t,n])=>`<div class="tr" data-tag="${esc(t)}">${esc(t)}<span>${n} ${n==1?'пост':n<5?'поста':'постов'}</span></div>`).join(''):'<div class="mut">Пока нет тегов</div>'}
+
+function render(a){
+ if(!me)return;let h='';
+ if(view==='feed'){
+  const ps=tab==='all'?posts:posts.filter(p=>fol.has(p.user_id)||p.user_id===me.id);
+  h=`<div class="stories">${[me,...users.filter(u=>u.id!==me.id)].map(u=>`<div class="story" ${du(u)}><div class="ring">${av(u)}</div>${esc(u.name)}</div>`).join('')}</div>
+  ${posts.some(p=>p.user_id===me.id)?'':`<div class="card bar" data-act="tomy">${av(me)}<div class="fake">Посты выкладываются в профиле ✍️</div><span class="btn sm">Перейти</span></div>`}
+  <div class="tabs"><button class="tab ${tab==='all'?'on':''}" data-tab="all">Все</button><button class="tab ${tab==='fol'?'on':''}" data-tab="fol">Мои подписки</button></div>`+list(ps);
+ }else if(view==='explore'){
+  const ql=q.toLowerCase();
+  h=`<h1 class="t">Поиск</h1><input id="q" placeholder="Посты, люди, #теги" value="${esc(q)}" style="margin-bottom:14px">`+(q?list(posts.filter(p=>p.body.toLowerCase().includes(ql)||p.author.name.toLowerCase().includes(ql)||p.author.nick.includes(ql))):`<div class="card side"><h3>🔥 В тренде</h3>${trends()}</div>`);
+ }else{
+  const id=view==='me'?me.id:uid,u=id===me.id?me:users.find(x=>x.id===id)||posts.find(p=>p.user_id===id)?.author;
+  if(!u){view='feed';return render()}
+  const mine=posts.filter(p=>p.user_id===id),likes=mine.reduce((s,p)=>s+p.likes.length,0),own=id===me.id,f=fol.has(id);
+  h=`<div class="card prof"><div class="cover"></div><div class="in"><div class="avw">${av(u,'lg')}${own?'<button class="cam" data-act="avatar" aria-label="Сменить аватарку">📷</button>':''}</div>
+  <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><div><h2 style="font-weight:800">${esc(u.name)}</h2><div class="mut">@${esc(u.nick)}</div></div>
+  ${own?'<div style="display:flex;gap:6px"><button class="btn soft sm" data-act="edit">✏️</button><button class="btn soft sm" data-act="out">Выйти</button></div>':`<button class="btn sm ${f?'soft':''}" data-fol="${esc(id)}">${f?'Вы читаете':'Читать'}</button>`}</div>
+  <p style="margin-top:8px">${esc(u.bio||'')}</p><div class="stats"><span><b>${mine.length}</b><span class="mut">постов</span></span>${own?`<span><b>${fol.size}</b><span class="mut">подписок</span></span>`:''}<span><b>${likes}</b><span class="mut">лайков</span></span></div></div></div>`
+  +(own?`<div class="card bar ${hl?'pulse':''}" data-act="compose">${av(u)}<div class="fake">Что нового, ${esc(u.name)}?</div><span class="btn sm lime">Выложить</span></div>`:'')+list(mine);
+ }
+ $('#main').innerHTML=h;newId=0;hl=false;
+ if(a)[...$('#main').children].forEach((c,i)=>{c.classList.add('enter');c.style.setProperty('--i',Math.min(i,8))});
+ document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ $('#trends').innerHTML=trends();
+ $('#who').innerHTML=users.filter(u=>u.id!==me.id).slice(0,6).map(u=>{const f=fol.has(u.id);return`<div class="fo">${av(u,'sm',du(u))}<div class="col nm" style="font-size:14px">${esc(u.name)}</div><button class="btn sm ${f?'soft':''}" data-fol="${esc(u.id)}">${f?'✓':'Читать'}</button></div>`}).join('')||'<div class="mut">Пока никого, позови друзей 😉</div>';
+ const qi=$('#q');if(qi&&q){qi.focus();qi.setSelectionRange(q.length,q.length)}
+ document.documentElement.dataset.theme=theme}
+
+function compose(keep){
+ if(!keep)draft={t:'',file:null,prev:''};
+ modal(`<h2>Новый пост</h2><textarea id="pt" maxlength="400" placeholder="Что у тебя нового? Хештеги через #">${esc(draft.t)}</textarea>
+ ${draft.prev?`<div class="prev"><img src="${draft.prev}" alt=""><button data-act="rmimg" aria-label="Убрать фото">✕</button></div>`:''}
+ <div class="tools"><button class="btn soft sm" data-act="photo">📷 Фото</button>${EM.map(e=>`<button class="em" data-em="${e}">${e}</button>`).join('')}</div>
+ <div class="foot"><button class="btn soft sm" data-act="close">Отмена</button><span class="mut" id="cnt">${draft.t.length}/400</span><button class="btn" id="pub" ${draft.t.trim()||draft.file?'':'disabled'}>Опубликовать</button></div>`);
+ const t=$('#pt');t.focus();t.oninput=()=>{draft.t=t.value;$('#cnt').textContent=t.value.length+'/400';$('#pub').disabled=!(t.value.trim()||draft.file)};
+ $('#pub').onclick=async()=>{const b=$('#pub');b.disabled=true;b.textContent='Публикую…';
+  try{const img=draft.file?await upload(draft.file,'post'):null;
+   const r=await sb.from('posts').insert({user_id:me.id,body:draft.t.trim(),image_url:img}).select('id').single();if(r.error)throw r.error;
+   newId=r.data.id;await load();close();view='me';render();confetti();toast('Опубликовано 🚀')}catch(x){toast('Ошибка: '+x.message);b.disabled=false;b.textContent='Опубликовать'}}}
+function profileForm(){
+ modal(`<h2>Редактировать профиль</h2><div class="center"><div class="avw"><div class="av lg" id="pavatar" data-act="pickav" style="background-color:${okc(me.color)};${me.avatar_url&&me.avatar_url.startsWith(URL_)?`background-image:url('${encodeURI(me.avatar_url)}')`:''}">${me.avatar_url?'':esc(me.name[0].toUpperCase())}</div><button class="cam" data-act="pickav">📷</button></div><div class="mut" style="font-size:13px">Нажми, чтобы выбрать аватарку</div></div>
+ <label>Имя</label><input id="fn" maxlength="20" value="${esc(me.name)}"><label>Ник</label><input id="fk" maxlength="16" value="${esc(me.nick)}" autocapitalize="none"><label>О себе</label><input id="fb" maxlength="80" value="${esc(me.bio||'')}">
+ <label>Цвет профиля</label><div class="tools" id="cols">${COLORS.map(c=>`<button class="em" data-c="${c}" style="background:${c};width:34px;height:34px;border-radius:50%;border:3px solid ${c===me.color?'var(--tx)':'transparent'}"></button>`).join('')}</div>
+ <div class="foot"><button class="btn soft sm" data-act="close">Отмена</button><button class="btn" id="ok">Сохранить</button></div>`);
+ let col=me.color;
+ $('#cols').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;col=b.dataset.c;document.querySelectorAll('#cols [data-c]').forEach(x=>x.style.borderColor=x.dataset.c===col?'var(--tx)':'transparent')};
+ $('#ok').onclick=async()=>{const n=$('#fn').value.trim(),k=$('#fk').value.trim().toLowerCase();if(!n)return toast('Напиши имя');if(!/^[a-z0-9_]{3,16}$/.test(k))return toast('Ник: 3–16 символов, латиница, цифры, _');
+  const r=await sb.from('profiles').update({name:n,nick:k,bio:$('#fb').value.trim(),color:col}).eq('id',me.id).select().single();
+  if(r.error)return toast(r.error.code==='23505'?'Этот ник занят':r.error.message);me=r.data;await load();close();render();toast('Сохранено 🎉')}}
+
+document.addEventListener('click',async e=>{
+ const g=s=>e.target.closest(s);let el;
+ if(e.target.id==='md'){if(me)close();return}
+ if(el=g('[data-act]')){const a=el.dataset.act;
+  if(a==='compose')compose();else if(a==='close')close();else if(a==='photo')pickFile('post');
+  else if(a==='rmimg'){draft.file=null;draft.prev='';compose(true)}
+  else if(a==='avatar'||a==='pickav')pickFile('avatar');else if(a==='edit')profileForm();
+  else if(a==='out'){await sb.auth.signOut();me=null;posts=[];$('#main').innerHTML='';authForm()}
+  else if(a==='theme'){theme=theme==='dark'?'light':'dark';try{localStorage.setItem('itdTheme',theme)}catch(x){}render()}
+  else if(a==='tomy'){view='me';open=null;hl=true;render(1);scrollTo({top:0,behavior:'smooth'})}
+  return}
+ if(!me)return;
+ if(el=g('[data-em]')){const t=$('#pt');t.value+=el.dataset.em;t.oninput();t.focus();return}
+ if(el=g('[data-v]')){view=el.dataset.v;open=null;render(1);scrollTo(0,0);return}
+ if(el=g('[data-u]')){const id=el.dataset.u;if(id===me.id)view='me';else{view='user';uid=id}render(1);scrollTo(0,0);return}
+ if(el=g('[data-tab]')){tab=el.dataset.tab;render(1);return}
+ if(el=g('[data-like]')){const p=posts.find(p=>p.id==el.dataset.like),i=p.likes.findIndex(l=>l.user_id===me.id);
+  if(i<0){p.likes.push({user_id:me.id});const r=el.getBoundingClientRect();burst(r.left+22,r.top+10,'❤️',9);run(sb.from('likes').insert({post_id:p.id,user_id:me.id}))}
+  else{p.likes.splice(i,1);run(sb.from('likes').delete().match({post_id:p.id,user_id:me.id}))}render();return}
+ if(el=g('[data-cm]')){const id=+el.dataset.cm;open=open===id?null:id;render();return}
+ if(el=g('[data-send]')){const id=+el.dataset.send,i=document.querySelector(`[data-ci="${id}"]`);if(i.value.trim()){await run(sb.from('comments').insert({post_id:id,user_id:me.id,body:i.value.trim()}));await load();render()}return}
+ if(el=g('[data-share]')){const p=posts.find(p=>p.id==el.dataset.share);try{navigator.clipboard.writeText(p.body||'Пост в LEVIS')}catch(x){}toast('Текст скопирован 📋');return}
+ if(el=g('[data-del]')){if(confirm('Удалить пост?')){await run(sb.from('posts').delete().eq('id',+el.dataset.del));await load();render();toast('Пост удалён')}return}
+ if(el=g('[data-fol]')){const id=el.dataset.fol;if(fol.has(id)){fol.delete(id);run(sb.from('follows').delete().match({follower:me.id,following:id}))}else{fol.add(id);run(sb.from('follows').insert({follower:me.id,following:id}))}render();return}
+ if(el=g('[data-tag]')){view='explore';q=el.dataset.tag;render(1);scrollTo(0,0)}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.ci)document.querySelector(`[data-send="${e.target.dataset.ci}"]`).click();if(e.key==='Escape'&&me)close()});
+document.documentElement.dataset.theme=theme;
+boot();
+</script>
+</body>
+</html>
